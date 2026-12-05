@@ -1,0 +1,21 @@
+{
+  "key": "module-of-doom_1.0.0",
+  "projectType": "Blank",
+  "projectGroup": null,
+  "templateInfo": {
+    "type": "Blank",
+    "title": "Blank",
+    "category": null,
+    "group": null,
+    "dartPackageInfo": {
+      "title": "",
+      "group": "",
+      "type": "",
+      "category": ""
+    }
+  },
+  "packageName": "com.doom.module",
+  "ideMode": "basic",
+  "sdkVersion": "4",
+  "UserComponents": []
+}

@@ -1,0 +1,8 @@
+node_modules/
+com.doom.module/node_modules/
+com.doom.module/build/
+com.doom.module/output/
+com.doom.module/preview/dist/
+*.dm
+*.log
+.DS_Store

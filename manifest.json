@@ -1,0 +1,9 @@
+{
+  "name": "module-of-doom",
+  "packageName": "com.doom.module",
+  "version": "1.0.0",
+  "sdkVersion": "4",
+  "icon": "assets/images/icon.png",
+  "drscModulePackageFile": "drsc_com.doom.module.dm",
+  "drcfModulePackageFile": ""
+}

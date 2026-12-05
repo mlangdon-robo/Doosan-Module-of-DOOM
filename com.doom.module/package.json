@@ -1,0 +1,42 @@
+{
+  "name": "com.doom.module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Module of DOOM, a Doom-format game that runs as a Doosan DART main screen.",
+  "main": "./src/index.tsx",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsc --noEmit && tsx src/doom/selftest.ts",
+    "preview": "esbuild src/preview.tsx --bundle --sourcemap --jsx=transform --outdir=preview/dist --servedir=preview --serve=127.0.0.1:4173",
+    "build": "webpack --mode production"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.7.1",
+    "@emotion/styled": "^11.6.0",
+    "@mui/material": "^5.2.7",
+    "dart-api": "file:./libs/dart-api",
+    "react": "^17.0.2",
+    "react-dom": "^17.0.2"
+  },
+  "devDependencies": {
+    "@svgr/webpack": "^6.2.1",
+    "@types/react": "^17.0.75",
+    "@types/react-dom": "^17.0.25",
+    "adm-zip": "^0.5.16",
+    "css-loader": "^6.5.1",
+    "esbuild": "^0.24.2",
+    "esbuild-loader": "^4.1.0",
+    "fs-extra": "^10.0.0",
+    "sass": "^1.54.4",
+    "sass-loader": "^12.4.0",
+    "style-loader": "^3.3.1",
+    "tsx": "^4.19.2",
+    "typescript": "^4.9.5",
+    "webpack": "^5.65.0",
+    "webpack-cli": "^4.10.0"
+  }
+}

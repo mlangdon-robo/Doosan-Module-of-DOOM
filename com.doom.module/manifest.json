@@ -1,0 +1,30 @@
+{
+  "main": "index.bundle.js",
+  "usesPermissions": [],
+  "supportedLanguages": ["en"],
+  "requiredPackageNames": [],
+  "screens": [
+    {
+      "name": "Module of DOOM",
+      "id": "DoomScreen",
+      "messageFilters": [
+        {
+          "action": "dart.message.action.MAIN",
+          "category": "dart.message.category.SCREEN"
+        }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "name": "Module of DOOM",
+      "id": "DoomService",
+      "messageFilters": [
+        {
+          "action": "dart.message.action.MAIN",
+          "category": "dart.message.category.SERVICE"
+        }
+      ]
+    }
+  ]
+}

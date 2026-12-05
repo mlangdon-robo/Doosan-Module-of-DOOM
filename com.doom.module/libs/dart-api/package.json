@@ -1,0 +1,8 @@
+{
+  "name": "dart-api",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Local stand-in for the Doosan dart-api. Dart-IDE's Install and update library step replaces this with the official package before a device build.",
+  "main": "index.ts",
+  "types": "index.ts"
+}
