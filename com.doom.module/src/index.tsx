@@ -1,4 +1,4 @@
-import { BaseModule, ModuleScreen, ModuleService, System } from "dart-api";
+import { BaseModule, ModuleScreen, ModuleScreenProps, ModuleService, System } from "dart-api";
 import { ThemeProvider, createTheme, Theme } from "@mui/material/styles";
 import React from "react";
 import { DoomView } from "./DoomView";
@@ -20,6 +20,10 @@ class Module extends BaseModule {
 }
 
 class DoomScreen extends ModuleScreen {
+  constructor(props: ModuleScreenProps) {
+    super(props);
+  }
+
   render(): React.ReactNode {
     return (
       <ThemeProvider theme={resolveTheme(this.systemTheme)}>

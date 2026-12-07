@@ -1,10 +1,8 @@
-import { System } from "dart-api";
 import { renderFrame } from "./render";
 import { builtinArt } from "./textures";
 import { wadFromBuffer } from "./wad";
 import { WadArt } from "./wadart";
 import { buildHangar, worldFromRaw } from "./world";
-import "../index";
 
 function assert(condition: boolean, message: string): void {
   if (!condition) throw new Error(message);
@@ -266,9 +264,48 @@ function testWad(): void {
   assert(builtinArt().getWall("DOOR").w === 96, "builtin door texture");
 }
 
-function testModule(): void {
-  const create = System.creator;
-  assert(!!create, "index.tsx registered a module class");
+function installPlatform(): {
+  creator:
+    | ((info: Record<string, unknown>) => {
+        getModuleScreen(id: string): unknown;
+        getModuleService(id: string): unknown;
+      })
+    | null;
+} {
+  const host = globalThis as any;
+  const windowHost: any = host.window ?? {};
+  host.window = windowHost;
+  windowHost.logger = { debug() {}, info() {}, warn() {}, error() {} };
+  windowHost.environment = {};
+  windowHost.Dialog = function Dialog() {};
+  windowHost.DialogBuilder = function DialogBuilder() {};
+  windowHost.BoardDialog = function BoardDialog() {};
+  windowHost.BoardDialogBuilder = function BoardDialogBuilder() {};
+  windowHost.Toast = {};
+  windowHost.Snackbar = {};
+  windowHost.SnackbarBuilder = function SnackbarBuilder() {};
+  host.document = { currentScript: { src: "index.bundle.js" } };
+  windowHost.document = host.document;
+  const registered: {
+    creator:
+      | ((info: Record<string, unknown>) => {
+          getModuleScreen(id: string): unknown;
+          getModuleService(id: string): unknown;
+        })
+      | null;
+  } = { creator: null };
+  windowHost.registerModuleMainClassCreator = (_script: unknown, creator: typeof registered.creator) => {
+    registered.creator = creator;
+    return true;
+  };
+  return registered;
+}
+
+async function testModule(): Promise<void> {
+  const registered = installPlatform();
+  await import("../index");
+  const create = registered.creator;
+  assert(!!create, "index.tsx registered a module class with the platform");
   const module = create!({});
   assert(!!module.getModuleScreen("DoomScreen"), "DoomScreen is published");
   assert(module.getModuleScreen("missing") === null, "unknown screens are rejected");
@@ -277,5 +314,12 @@ function testModule(): void {
 
 testHangar();
 testWad();
-testModule();
-console.log("selftest ok");
+testModule()
+  .then(() => {
+    console.log("selftest ok");
+    process.exit(0);
+  })
+  .catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });

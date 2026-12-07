@@ -16,6 +16,5 @@
   },
   "packageName": "com.doom.module",
   "ideMode": "basic",
-  "sdkVersion": "4",
-  "UserComponents": []
+  "UserCommand": false
 }

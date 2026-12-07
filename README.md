@@ -30,7 +30,7 @@ Implemented line types are doors (`1`, `2`, `26`–`28`, `31`–`34`, `46`, `61`
 
 1. Install Node.js 18.18 or newer, the Doosan Dart-IDE VS Code extension, and Dart-Service 3.
 2. Open this folder (`Module_of_DOOM`), not only the inner package.
-3. In the DART-IDE activity, install and update libraries so `com.doom.module/libs/dart-api` is the official package. The copy in the repo is a stub that lets the project typecheck and the browser preview run.
+3. `com.doom.module/libs/dart-api` is the SDK 5 library. `System.registerModuleMainClassCreator` has to call the pendant's `window.registerModuleMainClassCreator`. A local stand-in never does that, so the resulting `.dm` does not register.
 4. Build from the IDE, or from `com.doom.module` run `npm run build`. The package is written to `com.doom.module/output/com.doom.module_1.0.0.dm`.
 5. Install that module on Dart-Platform. It appears as the main screen **Module of DOOM**.
 

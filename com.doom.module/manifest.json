@@ -1,8 +1,9 @@
 {
   "main": "index.bundle.js",
   "usesPermissions": [],
-  "supportedLanguages": ["en"],
+  "supportedLanguages": [],
   "requiredPackageNames": [],
+  "type": "USER_COMMAND",
   "screens": [
     {
       "name": "Module of DOOM",
